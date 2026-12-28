@@ -1,4 +1,4 @@
-export const SITE_URL = "https://www.microjam.xyz";
+import { SITE_URL } from "../data/siteInfo";
 
 function PageMeta({ title, description, path, type = "website" }) {
   const url = SITE_URL + path;
@@ -11,9 +11,9 @@ function PageMeta({ title, description, path, type = "website" }) {
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="twitter:url" content={url} />
-      <meta property="twitter:title" content={title} />
-      <meta property="twitter:description" content={description} />
+      <meta name="twitter:url" content={url} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
     </>
   );
 }

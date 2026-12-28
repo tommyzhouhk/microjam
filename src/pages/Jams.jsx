@@ -2,13 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import Jam from "../components/Jam";
+import PageMeta from "../components/PageMeta";
 import apiClient from "../services/apiClient";
+import { getPrerendered } from "../services/prerenderData";
 import useAdminStatus from "../hooks/useAdminStatus";
 import AdminJsonEditor from "../components/AdminJsonEditor";
 
 function Jams() {
-    const [jams, setJams] = useState([]);
-    const [loadingJams, setLoadingJams] = useState(true);
+    const [jams, setJams] = useState(() => getPrerendered('/jams') ?? []);
+    const [loadingJams, setLoadingJams] = useState(jams.length === 0);
     const [jamsError, setJamsError] = useState(null);
     const [editingJamId, setEditingJamId] = useState(null);
     const [isAddingJam, setIsAddingJam] = useState(false);
@@ -114,10 +116,13 @@ function Jams() {
 
     return (
         <>
-            <title>Game jams archive | Micro Jam</title>
-            <meta name="description" content="Explore past Micro Jam competitions. View results, winning games, previous themes, and join the upcoming biweekly game development challenge!" />
+            <PageMeta
+                title="Game jams archive | Micro Jam"
+                description="Explore past Micro Jam competitions. View results, winning games, previous themes, and join the upcoming biweekly game development challenge!"
+                path="/jams"
+            />
             <div className="px-4 md:px-0">
-                <p className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">📜 our (long) history of jams:</p>
+                <h1 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">📜 our (long) history of jams:</h1>
             </div>
             {isAdmin && !loadingAdmin && (
                 <div className="px-4 md:px-0 mt-3">
@@ -151,7 +156,7 @@ function Jams() {
                 ) : jamsError ? (
                     <p className="text-primary text-base font-bold">{jamsError}</p>
                 ) : sortedJams.length ? (
-                    sortedJams.map((jam) => {
+                    sortedJams.map((jam, index) => {
                         const isEditingThis = editingJamId === jam.id && !isAddingJam;
                         if (isEditingThis) {
                             return null;
@@ -163,6 +168,7 @@ function Jams() {
                                     name={jam.title}
                                     url={jam.itchUrl}
                                     imageUrl={jam.img}
+                                    lazy={index >= 4}
                                 />
                                 {jam.status === 'voting' && (
                                     <Link

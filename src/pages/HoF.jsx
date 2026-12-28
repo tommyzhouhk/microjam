@@ -2,6 +2,16 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import apiClient from "../services/apiClient";
 import useAdminStatus from "../hooks/useAdminStatus";
 import AdminJsonEditor from "../components/AdminJsonEditor";
+import PageMeta from "../components/PageMeta";
+import { getPrerendered } from "../services/prerenderData";
+
+const META = (
+  <PageMeta
+    title="Hall of Fame, Game Jam Winners | Micro Jam"
+    description="View every winner of previous Micro Jams. You can have a place there as well, joining to bi-weekly game jam competition!"
+    path="/hof"
+  />
+);
 
 const buildJamLookup = (jams = []) => {
   return jams.reduce((acc, jam) => {
@@ -146,6 +156,12 @@ const groupWinners = (winners = []) => {
     return acc;
   }, {});
 };
+
+const withIndex = (winners) => winners.map((winner, index) => ({ ...winner, _index: index }));
+
+// Newest jam first.
+const toJamEntries = (winners) =>
+  Object.entries(groupWinners(winners)).sort((a, b) => (a[0] < b[0] ? 1 : -1));
 
 const podiumStyles = {
   1: {
@@ -389,15 +405,15 @@ const CategoryHighlights = ({ categories, profiles, isAdmin, loadingAdmin, onEdi
 };
 
 function HoF() {
-  const [jamEntries, setJamEntries] = useState([]);
-  const [jamLookup, setJamLookup] = useState({});
-  const [hallOfFameLoading, setHallOfFameLoading] = useState(true);
+  const [winnerList, setWinnerList] = useState(() => withIndex(getPrerendered('/winners') ?? []));
+  const [jamEntries, setJamEntries] = useState(() => toJamEntries(winnerList));
+  const [jamLookup, setJamLookup] = useState(() => buildJamLookup(getPrerendered('/jams') ?? []));
+  const [hallOfFameLoading, setHallOfFameLoading] = useState(winnerList.length === 0);
   const [hallOfFameError, setHallOfFameError] = useState(null);
 
   const [discordProfiles, setDiscordProfiles] = useState({});
   const [expandedJams, setExpandedJams] = useState(() => new Set());
   const [contributors, setContributors] = useState([]);
-  const [winnerList, setWinnerList] = useState([]);
   const [editingWinnerIndex, setEditingWinnerIndex] = useState(null);
   const [isAddingWinner, setIsAddingWinner] = useState(false);
   const [winnerEditorValue, setWinnerEditorValue] = useState("{}");
@@ -419,7 +435,6 @@ function HoF() {
   };
 
   const fetchHallOfFameData = useCallback(async () => {
-    setHallOfFameLoading(true);
     setHallOfFameError(null);
 
     try {
@@ -430,13 +445,9 @@ function HoF() {
 
       const winnerListRaw = Array.isArray(winnersResponse.data) ? winnersResponse.data : [];
       const jamList = Array.isArray(jamsResponse.data) ? jamsResponse.data : [];
-      const winnerListWithIndex = winnerListRaw.map((winner, index) => ({ ...winner, _index: index }));
+      const winnerListWithIndex = withIndex(winnerListRaw);
 
-      const grouped = Object.entries(groupWinners(winnerListWithIndex)).sort((a, b) =>
-        a[0] < b[0] ? 1 : -1,
-      );
-
-      setJamEntries(grouped);
+      setJamEntries(toJamEntries(winnerListWithIndex));
       setJamLookup(buildJamLookup(jamList));
       setWinnerList(winnerListWithIndex);
 
@@ -691,13 +702,12 @@ function HoF() {
 
   return (
     <>
-      <title>Hall of Fame, Game Jam Winners | Micro Jam</title>
-      <meta name="description" content="View every winner of previous Micro Jams. You can have a place there as well, joining to bi-weekly game jam competition!" />
+      {META}
       <div className="px-4 md:px-0 mt-[4rem] md:mt-[6rem]">
         <div>
-          <p className="text-white text-2xl md:text-3xl font-bold">
+          <h1 className="text-white text-2xl md:text-3xl font-bold">
             🏆 jam winners
-          </p>
+          </h1>
           <p className="text-nm text-sm md:text-base font-bold mt-3 max-w-3xl">
             grouped by jam & category so you can quickly spot the best builds.
             overall winners show up on the podium, while other categories list
@@ -757,9 +767,9 @@ function HoF() {
                     <p className="text-muted text-xs uppercase tracking-[0.4em]">
                       {jamSlug}
                     </p>
-                    <p className="text-white text-xl md:text-2xl font-bold">
+                    <h2 className="text-white text-xl md:text-2xl font-bold">
                       {jamTitlePrimary}
-                    </p>
+                    </h2>
                     {jamTitleSecondary && (
                       <p className="text-primary text-lg md:text-xl font-bold">
                         {jamTitleSecondary}

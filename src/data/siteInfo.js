@@ -1,0 +1,51 @@
+// Site facts shared by the pages and the build scripts (sitemap, llms.txt).
+export const SITE_URL = "https://www.microjam.xyz";
+
+export const SITE_DESCRIPTION =
+  "Micro Jam is a 48-hour Game Jam that runs once every 2 weeks. Join 4,900+ members and compete for $300+ in prizes!";
+
+export const DISCORD_INVITE_URL = "https://discord.com/invite/micro-jam-1190868995226730616";
+
+export const AI_POLICY = {
+  rule: "From Micro Jam 69 and onwards, games with AI generated assets (art, music, sounds, 3d models, etc) will be disqualified.",
+  note: "AI is a tool, not a replacement! Feel free to use AI to help write code or debug, but AI art and sounds are not tolerated at all.",
+};
+
+export const FAQS = [
+  {
+    q: "Where do I vote on games?",
+    a: "All official voting happens on the Micro Jam website (microjam.xyz) ... not on itch.io. Only votes on microjam.xyz count toward prizes.",
+  },
+  {
+    q: "If I'm in a team, do all members have to submit the game?",
+    a: "No, only one person should submit it. You can add your team members to the game page.",
+  },
+  {
+    q: "Can I submit a game I already made?",
+    a: "No, you can only submit games made in the given timeframe.",
+  },
+  {
+    q: "Can I use premade assets?",
+    a: "Yes, as long as you have permission to use them, or they're your own.",
+  },
+  {
+    q: "Can I use AI (artificial intelligence)?",
+    a: "Yes, AI is allowed.",
+  },
+  {
+    q: "What's a prerequisite?",
+    a: "A prerequisite is something your game must follow. It is voted on and released once the Jam starts.",
+  },
+  {
+    q: "Does my game have to follow the theme and prerequisite?",
+    a: "No, but both are part of the rating criteria, so try to integrate them into your game.",
+  },
+  {
+    q: "Is there a prize for winning?",
+    a: "Yes, we offer numerous prizes. Check the jam page for a full breakdown.",
+  },
+  {
+    q: "Can someone win 2 awards?",
+    a: "Yes and no. Someone can win both a top 3 award and a \"Best Ziva / Easel Entry\" award. Their prize includes both awards plus the cash prize.",
+  },
+];

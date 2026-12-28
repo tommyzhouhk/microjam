@@ -1,6 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 import posts from "../data/blogPosts";
-import PageMeta, { SITE_URL } from "../components/PageMeta";
+import JsonLd from "../components/JsonLd";
+import PageMeta from "../components/PageMeta";
+import { SITE_URL } from "../data/siteInfo";
 
 function formatDate(isoDate) {
   try {
@@ -24,6 +26,7 @@ function BlogPost() {
     return (
       <main className="px-4 md:px-0">
         <title>Post not found | Micro Jam</title>
+        <meta name="robots" content="noindex" />
         <p className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">
           🤷 post not found
         </p>
@@ -46,20 +49,31 @@ function BlogPost() {
         type="article"
       />
       <meta property="article:published_time" content={post.date} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            headline: post.title,
-            description: post.description,
-            datePublished: post.date,
-            author: { "@type": "Person", name: post.author },
-            publisher: { "@type": "Organization", name: "Micro Jam", url: SITE_URL },
-            mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-            image: `${SITE_URL}/og-image.png`,
-          }),
+      <JsonLd
+        data={{
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.description,
+          datePublished: post.date,
+          author: { "@type": "Person", name: post.author, url: `${SITE_URL}/team` },
+          publisher: {
+            "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
+            name: "Micro Jam",
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/microjam.svg`,
+          },
+          mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+          image: `${SITE_URL}/og-image.png`,
+        }}
+      />
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Blog", item: `${SITE_URL}/blog` },
+            { "@type": "ListItem", position: 2, name: post.title },
+          ],
         }}
       />
 

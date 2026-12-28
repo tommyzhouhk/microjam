@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 
+import PageMeta from '../components/PageMeta';
 import apiClient from '../services/apiClient';
+import { getPrerendered } from '../services/prerenderData';
 
 const TIERS = [
     { key: 'bronze', name: 'Bronze', jam: '$50', season: '$250', line: 'Logo on the jam page + microjam.xyz. Post kit included.' },
@@ -45,10 +47,13 @@ const FAQS = [
     },
 ];
 
+const EMPTY_STATS = { editions: 0, joiners: 0, discordMembers: 0 };
+const latestJams = (jams) => [...jams].sort((a, b) => b.id - a.id).slice(0, 6);
+
 function Sponsors() {
-    const [sponsors, setSponsors] = useState([]);
-    const [stats, setStats] = useState({ editions: 0, joiners: 0, discordMembers: 0 });
-    const [recentJams, setRecentJams] = useState([]);
+    const [sponsors, setSponsors] = useState(() => getPrerendered('/sponsors') ?? []);
+    const [stats, setStats] = useState(() => ({ ...EMPTY_STATS, ...getPrerendered('/sponsor-stats') }));
+    const [recentJams, setRecentJams] = useState(() => latestJams(getPrerendered('/jams') ?? []));
 
     useEffect(() => {
         Promise.all([
@@ -57,9 +62,8 @@ function Sponsors() {
             apiClient.get('/jams').catch(() => ({ data: [] })),
         ]).then(([spRes, stRes, jamsRes]) => {
             setSponsors(Array.isArray(spRes.data) ? spRes.data : []);
-            setStats({ editions: 0, joiners: 0, discordMembers: 0, ...(stRes.data || {}) });
-            const jams = Array.isArray(jamsRes.data) ? jamsRes.data : [];
-            setRecentJams([...jams].sort((a, b) => b.id - a.id).slice(0, 6));
+            setStats({ ...EMPTY_STATS, ...(stRes.data || {}) });
+            setRecentJams(latestJams(Array.isArray(jamsRes.data) ? jamsRes.data : []));
         });
     }, []);
 
@@ -67,8 +71,11 @@ function Sponsors() {
 
     return (
         <>
-            <title>Sponsor Micro Jam — the biggest bi-weekly game jam on itch.io</title>
-            <meta name="description" content="Sponsor Micro Jam: reach 4,900+ Discord members and 11,000+ lifetime joiners who ship small games every weekend. Bronze/Silver/Gold tiers, per-jam or per-season." />
+            <PageMeta
+                title="Sponsor Micro Jam — the biggest bi-weekly game jam on itch.io"
+                description="Sponsor Micro Jam: reach 4,900+ Discord members and 11,000+ lifetime joiners who ship small games every weekend. Bronze/Silver/Gold tiers, per-jam or per-season."
+                path="/sponsors"
+            />
 
             <div className="px-4 md:px-0">
                 <h1 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">🤝 sponsor micro jam</h1>

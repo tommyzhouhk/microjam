@@ -19,6 +19,15 @@ Micro Jam is a game development competition hosted on itch.io, aiming to become 
 
 The site uses **Discord OAuth** for user authentication. Users can log in with their Discord account to access features like voting. Authentication is handled via cookies and JWT tokens managed by the backend API.
 
+## Search engines and AI crawlers
+
+`npm run build` runs `scripts/prerender.js` after Vite. It fetches the public API and writes static HTML for every public page, plus `sitemap.xml`, `llms.txt` and `llms-full.txt`. If the API is down, the build still succeeds, but those pages show crawlers their loading state.
+
+-   **New public page:** add its path to `routes` in `scripts/prerender.js` and use `<PageMeta>` for its title, description and canonical URL.
+-   **New private or dynamic page:** add its path to `vercel.json`, or it is served with a 404 status.
+-   **New blog post:** nothing extra, it is picked up from `src/data/blogPosts.jsx`.
+-   **New jams, winners or results:** visitors see them right away. The static copy that crawlers read updates on the next deploy.
+
 ## Project Structure
 
 ```

@@ -1,3 +1,6 @@
+# Everyone is welcome, including AI crawlers and agents.
+# Plain-text overviews for them: /llms.txt and /llms-full.txt
 User-agent: *
 Allow: /
+
 Sitemap: https://www.microjam.xyz/sitemap.xml
