@@ -5,11 +5,36 @@
       "dest": "/late/061.pdf"
     },
     {
+      "src": "/assets/(.*)",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "continue": true
+    },
+    {
+      "src": "/llms(-full)?\\.txt",
+      "headers": { "Content-Type": "text/plain; charset=utf-8" },
+      "continue": true
+    },
+    {
+      "src": "/(spa\\.html|admin|discord|voting/results|auth/itch/callback|jam/[^/]+/vote)/?",
+      "headers": { "X-Robots-Tag": "noindex" },
+      "continue": true
+    },
+    {
       "handle": "filesystem"
     },
     {
-      "src": "/(.*)",
+      "src": "/jam/[^/]+/results/?",
+      "headers": { "X-Robots-Tag": "noindex" },
       "dest": "/spa.html"
+    },
+    {
+      "src": "/(admin|discord|voting/results|auth/itch/callback|jam/[^/]+/vote)/?",
+      "dest": "/spa.html"
+    },
+    {
+      "src": "/(.*)",
+      "status": 404,
+      "dest": "/404.html"
     }
   ]
 }

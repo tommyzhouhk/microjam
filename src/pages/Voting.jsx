@@ -1,7 +1,16 @@
 import { useState, useEffect } from 'react';
 
+import PageMeta from '../components/PageMeta';
 import { API_URL } from '../config';
 import apiClient from '../services/apiClient';
+
+const META = (
+    <PageMeta
+        title="Game Jam Prerequisite Voting | Micro Jam"
+        description="Select a prerequisite for the next Micro Jam! The game developers community is shaping the competition."
+        path="/voting"
+    />
+);
 
 function Voting() {
     const [votingError, setVotingError] = useState(null);
@@ -58,14 +67,13 @@ function Voting() {
         window.location.href = url.toString();
     };
 
-    if (loading) return <div className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem] px-4">Loading...</div>;
+    if (loading) return <>{META}<div className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem] px-4">Loading...</div></>;
 
     return (
         <>
-            <title>Game Jam Prerequisite Voting | Micro Jam</title>
-            <meta name="description" content="Select a prerequisite for the next Micro Jam! The game developers community is shaping the competition." />
+            {META}
             <div className="px-4 md:px-0">
-                <p className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">📊 vote for the next jam prereq</p>
+                <h1 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">📊 vote for the next jam prereq</h1>
                 <p className="text-nm text-sm md:text-base font-bold mt-[1rem]">
                     Click one of the prerequisites below to vote for it. Don't worry if you misclick, you can change your vote by clicking a different one.
                 </p>

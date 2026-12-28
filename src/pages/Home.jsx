@@ -2,6 +2,38 @@ import { useEffect, useMemo, useState } from "react";
 import apiClient from "../services/apiClient";
 
 import Jam from "../components/Jam";
+import JsonLd from "../components/JsonLd";
+import PageMeta from "../components/PageMeta";
+import { AI_POLICY, DISCORD_INVITE_URL, FAQS, SITE_DESCRIPTION, SITE_URL } from "../data/siteInfo";
+
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+// The WebSite name is what Google shows as the site name above search results.
+const STRUCTURED_DATA = {
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            name: "Micro Jam",
+            alternateName: ["MicroJam", "microjam.xyz"],
+            url: `${SITE_URL}/`,
+            description: SITE_DESCRIPTION,
+            inLanguage: "en",
+            publisher: { "@id": ORGANIZATION_ID },
+        },
+        {
+            "@type": "Organization",
+            "@id": ORGANIZATION_ID,
+            name: "Micro Jam",
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/microjam.svg`,
+            description: SITE_DESCRIPTION,
+            foundingDate: "2023-12",
+            founder: { "@type": "Person", name: "Tommy Zhou", url: "https://itch.io/profile/t33dev" },
+            sameAs: [DISCORD_INVITE_URL],
+        },
+    ],
+};
 
 function Home() {
     const [jams, setJams] = useState([]);
@@ -52,8 +84,12 @@ function Home() {
             : "⏳ upcoming micro jam";
   return (
     <>
-        <title>48-hour Biweekly Game Jam with Prizes | Micro Jam</title>
-        <meta name="description" content="Micro Jam is a 48-hour Game Jam that runs once every 2 weeks. Join 4,900+ members and compete for $300+ in prizes!" />
+        <PageMeta
+            title="48-hour Biweekly Game Jam with Prizes | Micro Jam"
+            description={SITE_DESCRIPTION}
+            path="/"
+        />
+        <JsonLd data={STRUCTURED_DATA} />
         <div className="px-4 md:px-0">
             <h1 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">👋 hello, welcome to Micro Jam: a 48-hour Game Jam!</h1>
             <p className="text-nm text-sm md:text-base font-bold mt-[1rem]">Micro Jam is a 48-hour Game Jam (game dev competition) that runs once every 2 weeks. We host our Jams on itch.io, and we're trying to become the world's largest weekend Jam.</p>
@@ -62,7 +98,7 @@ function Home() {
             <div className="mt-[1rem] text-base md:text-lg font-bold">
                 <p className="text-muted">
                     <span className="text-muted">* </span>
-                    <a target="_blank" href="https://discord.com/invite/micro-jam-1190868995226730616" className="text-primary underline">
+                    <a target="_blank" href={DISCORD_INVITE_URL} className="text-primary underline">
                         join our discord server
                     </a>
                 </p>
@@ -100,8 +136,8 @@ function Home() {
         <div className="mt-[3rem] md:mt-[5rem] px-4 md:px-0">
             <h2 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[4rem]">🤖 our AI policy</h2>
             <div className="mt-[1rem] border-l-4 border-primary p-4 md:p-5">
-                <p className="text-primary text-lg md:text-xl font-bold">From Micro Jam 69 and onwards, games with AI generated assets (art, music, sounds, 3d models, etc) will be disqualified.</p>
-                <p className="text-li font-bold before:content-['//_'] mt-3">AI is a tool, not a replacement! Feel free to use AI to help write code or debug, but AI art and sounds are not tolerated at all.</p>
+                <p className="text-primary text-lg md:text-xl font-bold">{AI_POLICY.rule}</p>
+                <p className="text-li font-bold before:content-['//_'] mt-3">{AI_POLICY.note}</p>
             </div>
         </div>
 
@@ -134,44 +170,7 @@ function Home() {
             <p className="text-li text-xs md:text-sm font-bold mt-2">hover a question to reveal the answer.</p>
             <div className="text-base md:text-lg font-bold">
                 <section className="mt-[1rem]">
-                    {[
-                        {
-                            q: "Where do I vote on games?",
-                            a: "All official voting happens on the Micro Jam website (microjam.xyz) ... not on itch.io. Only votes on microjam.xyz count toward prizes.",
-                        },
-                        {
-                            q: "If I'm in a team, do all members have to submit the game?",
-                            a: "No, only one person should submit it. You can add your team members to the game page.",
-                        },
-                        {
-                            q: "Can I submit a game I already made?",
-                            a: "No, you can only submit games made in the given timeframe.",
-                        },
-                        {
-                            q: "Can I use premade assets?",
-                            a: "Yes, as long as you have permission to use them, or they're your own.",
-                        },
-                        {
-                            q: "Can I use AI (artificial intelligence)?",
-                            a: "Yes, AI is allowed.",
-                        },
-                        {
-                            q: "What's a prerequisite?",
-                            a: "A prerequisite is something your game must follow. It is voted on and released once the Jam starts.",
-                        },
-                        {
-                            q: "Does my game have to follow the theme and prerequisite?",
-                            a: "No, but both are part of the rating criteria, so try to integrate them into your game.",
-                        },
-                        {
-                            q: "Is there a prize for winning?",
-                            a: "Yes, we offer numerous prizes. Check the jam page for a full breakdown.",
-                        },
-                        {
-                            q: "Can someone win 2 awards?",
-                            a: "Yes and no. Someone can win both a top 3 award and a \"Best Ziva / Easel Entry\" award. Their prize includes both awards plus the cash prize.",
-                        },
-                    ].map((f) => (
+                    {FAQS.map((f) => (
                         <div key={f.q} className="group/card flex flex-col justify-between border-l-4 border-li p-4 md:p-5 transition-all duration-300 hover:border-l-[24px] hover:border-primary">
                             <span className="text-primary text-lg md:text-xl">{f.q}</span>
                             <span className="hidden group-hover/card:block text-li font-bold before:content-['//_'] mt-1">{f.a}</span>

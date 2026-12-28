@@ -1,14 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
+import JsonLd from '../components/JsonLd';
+import PageMeta from '../components/PageMeta';
+import { SITE_URL } from '../data/siteInfo';
 import apiClient from '../services/apiClient';
+import { getPrerendered } from '../services/prerenderData';
+
+const describeResults = (jam, results) => {
+    const intro = `See how the ${results.length} games made in 48 hours for ${jam?.title} ranked`;
+    const top = results.slice(0, 3).map((r) => r.title).join(', ');
+    return top ? `${intro}. Top rated: ${top}.` : `Results for ${jam?.title}, a 48-hour game jam.`;
+};
 
 function JamResults() {
     const { id } = useParams();
-    const [loading, setLoading] = useState(true);
+    const [initial] = useState(() => getPrerendered(`/jams/${id}/results`));
+    const [loading, setLoading] = useState(!initial);
     const [error, setError] = useState(null);
-    const [jam, setJam] = useState(null);
-    const [results, setResults] = useState([]);
+    const [jam, setJam] = useState(initial?.jam ?? null);
+    const [results, setResults] = useState(initial?.results ?? []);
     const [engineFilter, setEngineFilter] = useState('all');
 
     const availableEngines = useMemo(() => {
@@ -51,9 +62,22 @@ function JamResults() {
 
     return (
         <>
-            <title>{jam?.title} — Results | Micro Jam</title>
+            <PageMeta
+                title={`${jam?.title} — Results | Micro Jam`}
+                description={describeResults(jam, results)}
+                path={`/jam/${id}/results`}
+            />
+            <JsonLd
+                data={{
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'Jams', item: `${SITE_URL}/jams` },
+                        { '@type': 'ListItem', position: 2, name: `${jam?.title} results` },
+                    ],
+                }}
+            />
             <div className="px-4 md:px-0">
-                <p className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">🏆 {jam?.title} — results</p>
+                <h1 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">🏆 {jam?.title} — results</h1>
                 <p className="text-nm text-sm md:text-base font-bold mt-[1rem]">Ranked by average overall score across all categories.</p>
 
                 {jam?.minRatingsForEligibility > 0 && (
@@ -96,7 +120,7 @@ function JamResults() {
                             <div className="flex items-start gap-3 md:w-1/3">
                                 <span className="text-primary font-bold text-xl w-8">#{i + 1}</span>
                                 {r.coverUrl && (
-                                    <img src={r.coverUrl} alt="" className="w-16 h-16 object-cover border border-li/40" />
+                                    <img src={r.coverUrl} alt="" loading="lazy" className="w-16 h-16 object-cover border border-li/40" />
                                 )}
                                 <div className="min-w-0 flex-1">
                                     <a href={r.url} target="_blank" rel="noreferrer" className="text-primary underline font-bold break-words">

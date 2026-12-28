@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-
-const DISCORD_INVITE_URL = 'https://discord.com/invite/micro-jam-1190868995226730616';
+import { DISCORD_INVITE_URL } from '../data/siteInfo';
 
 function DiscordRedirect() {
   useEffect(() => {

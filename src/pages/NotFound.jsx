@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 function NotFound() {
   return (
     <div className="px-4 md:px-0 mt-[4rem] md:mt-[6rem]">
+      <meta name="robots" content="noindex" />
       <div className="max-w-3xl mx-auto text-center space-y-6">
         <p className="text-primary text-sm uppercase tracking-[0.5em]">404</p>
         <h1 className="text-white text-3xl md:text-4xl font-bold">

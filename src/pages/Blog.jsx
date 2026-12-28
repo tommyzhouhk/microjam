@@ -27,9 +27,9 @@ function Blog() {
         path="/blog"
       />
 
-      <p className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">
+      <h1 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">
         📰 micro jam blog
-      </p>
+      </h1>
       <p className="text-nm text-sm md:text-base font-bold mt-[1rem]">
         updates, data drops and notes from the team behind Micro Jam.
       </p>
@@ -44,9 +44,9 @@ function Blog() {
             <p className="text-muted text-xs md:text-sm font-bold">
               {formatDate(post.date)} · by {post.author}
             </p>
-            <p className="text-primary text-lg md:text-xl font-bold mt-1">
+            <h2 className="text-primary text-lg md:text-xl font-bold mt-1">
               {post.title}
-            </p>
+            </h2>
             <p className="text-li text-sm md:text-base font-bold mt-2 before:content-['//_']">
               {post.excerpt}
             </p>

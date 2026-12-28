@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 
 import Jam from '../components/Jam';
+import PageMeta from '../components/PageMeta';
 import apiClient from '../services/apiClient';
+import { getPrerendered } from '../services/prerenderData';
 
 function MoreEditions() {
-    const [list, setList] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [list, setList] = useState(() => getPrerendered('/partnered-jams') ?? []);
+    const [loading, setLoading] = useState(list.length === 0);
     const [error, setError] = useState(null);
 
     useEffect(() => {
@@ -27,10 +29,13 @@ function MoreEditions() {
 
     return (
         <>
-            <title>Extra editions — partnered & co-hosted jams | Micro Jam</title>
-            <meta name="description" content="Jams Micro Jam co-hosts or partners on — Code for a Cause, SlapJam, and more." />
+            <PageMeta
+                title="Extra editions — partnered & co-hosted jams | Micro Jam"
+                description="Jams Micro Jam co-hosts or partners on — Code for a Cause, SlapJam, and more."
+                path="/more-editions"
+            />
             <div className="px-4 md:px-0">
-                <p className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">🤝 extra editions</p>
+                <h1 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">🤝 extra editions</h1>
                 <p className="text-nm text-sm md:text-base font-bold mt-[1rem]">
                     jams we co-host or partner on. not part of the main Micro Jam series.
                 </p>
@@ -43,7 +48,7 @@ function MoreEditions() {
                 ) : list.length ? (
                     list.map((p, i) => (
                         <div key={`${p.title}-${i}`} className="relative">
-                            <Jam name={p.title} url={p.url} imageUrl={p.img} />
+                            <Jam name={p.title} url={p.url} imageUrl={p.img} lazy={i >= 4} />
                             {p.blurb && (
                                 <p className="text-li text-xs md:text-sm mt-2 max-w-[280px] break-words">{p.blurb}</p>
                             )}

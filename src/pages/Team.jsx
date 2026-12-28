@@ -1,3 +1,5 @@
+import PageMeta from "../components/PageMeta";
+
 const TEAM = [
   {
     name: "Tommy Zhou",
@@ -161,15 +163,15 @@ function TeamCard({ name, role, pfp, bio, url }) {
 function Team() {
   return (
     <main className="px-4 md:px-0">
-      <title>Team | Micro Jam</title>
-      <meta
-        name="description"
-        content="Meet the team behind Micro Jam, the 48-hour biweekly game jam."
+      <PageMeta
+        title="Team | Micro Jam"
+        description="Meet the team behind Micro Jam, the 48-hour biweekly game jam."
+        path="/team"
       />
 
-      <p className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">
+      <h1 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">
         🧑‍💻 the team behind micro jam
-      </p>
+      </h1>
       <p className="text-nm text-sm md:text-base font-bold mt-[1rem]">
         shoutout to everyone that keeps Micro Jam running. hover a card to see what they do.
       </p>
