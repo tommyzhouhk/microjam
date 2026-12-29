@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import apiClient from "../services/apiClient";
 
+import Figures from "../components/Figures";
 import Jam from "../components/Jam";
 import JsonLd from "../components/JsonLd";
 import PageMeta from "../components/PageMeta";
@@ -132,6 +133,8 @@ function Home() {
                 </div>
             </div>
         </div>
+
+        <Figures />
 
         <div className="mt-[3rem] md:mt-[5rem] px-4 md:px-0">
             <h2 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[4rem]">🤖 our AI policy</h2>

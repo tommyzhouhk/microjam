@@ -28,7 +28,7 @@ async function fetchAll(paths) {
   return Object.fromEntries(entries.filter(([, data]) => data !== undefined));
 }
 
-const api = await fetchAll(["/jams", "/winners", "/partnered-jams", "/sponsors", "/sponsor-stats"]);
+const api = await fetchAll(["/jams", "/winners", "/partnered-jams", "/sponsors", "/sponsor-stats", "/figures"]);
 const jams = api["/jams"] ?? [];
 // The API only publishes results for jams whose voting has a closing time.
 const results = await fetchAll(jams.filter((jam) => jam.votingClosesAt).map((jam) => `/jams/${jam.id}/results`));
@@ -85,6 +85,7 @@ const llms = buildLlms({
   jams,
   winners: api["/winners"] ?? [],
   results: publicResults,
+  figures: api["/figures"],
   today: new Date().toISOString().slice(0, 10),
 });
 for (const [name, content] of Object.entries(llms)) {

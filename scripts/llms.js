@@ -4,9 +4,10 @@ import { AI_POLICY, DISCORD_INVITE_URL, FAQS, SITE_DESCRIPTION, SITE_URL } from 
 
 const text = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
 const link = (label, url) => `[${text(label).replace(/[[\]]/g, "\\$&")}](${url})`;
+const count = (value) => value.toLocaleString("en-US");
 const ordinal = (place) => ({ 1: "1st", 2: "2nd", 3: "3rd" })[place] ?? `${place}th`;
 
-export function buildLlms({ posts, jams, winners, results, today }) {
+export function buildLlms({ posts, jams, winners, results, figures, today }) {
   const url = (path) => `${SITE_URL}${path}`;
   const newestFirst = [...jams].sort((a, b) => b.id - a.id);
   const current = newestFirst.find((jam) => jam.status !== "completed");
@@ -21,6 +22,8 @@ export function buildLlms({ posts, jams, winners, results, today }) {
       "- Theme and prerequisite: following them is optional, but both are rating criteria.",
       `- AI policy: ${AI_POLICY.rule} ${AI_POLICY.note}`,
       "- Organizer: Tommy Zhou (founder), with a volunteer team.",
+      figures &&
+        `- Figures (as of ${today}): ${count(figures.totals.joined)} registrations and ${count(figures.totals.entries)} games submitted across ${figures.totals.jams} jams, counting every Micro Jam and co-hosted event.`,
       `- Community: ${link("Discord server", DISCORD_INVITE_URL)}`,
       current && `- Current or next jam (as of ${today}): ${link(current.title, current.itchUrl)}`,
     ].filter(Boolean).join("\n"),
