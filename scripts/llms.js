@@ -1,10 +1,10 @@
 // Builds llms.txt (short index) and llms-full.txt (everything on one page) for AI assistants
 // and agents. See https://llmstxt.org for the format.
-import { AI_POLICY, DISCORD_INVITE_URL, FAQS, SITE_DESCRIPTION, SITE_URL } from "../src/data/siteInfo.js";
+import { API_URL } from "../src/config.js";
+import { AI_POLICY, DISCORD_INVITE_URL, FAQS, SITE_DESCRIPTION, SITE_URL, describeFigures } from "../src/data/siteInfo.js";
 
 const text = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
 const link = (label, url) => `[${text(label).replace(/[[\]]/g, "\\$&")}](${url})`;
-const count = (value) => value.toLocaleString("en-US");
 const ordinal = (place) => ({ 1: "1st", 2: "2nd", 3: "3rd" })[place] ?? `${place}th`;
 
 export function buildLlms({ posts, jams, winners, results, figures, today }) {
@@ -22,17 +22,22 @@ export function buildLlms({ posts, jams, winners, results, figures, today }) {
       "- Theme and prerequisite: following them is optional, but both are rating criteria.",
       `- AI policy: ${AI_POLICY.rule} ${AI_POLICY.note}`,
       "- Organizer: Tommy Zhou (founder), with a volunteer team.",
-      figures &&
-        `- Figures (as of ${today}): ${count(figures.totals.joined)} registrations and ${count(figures.totals.entries)} games submitted across ${figures.totals.jams} jams, counting every Micro Jam and co-hosted event.`,
       `- Community: ${link("Discord server", DISCORD_INVITE_URL)}`,
       current && `- Current or next jam (as of ${today}): ${link(current.title, current.itchUrl)}`,
     ].filter(Boolean).join("\n"),
+    ...(figures
+      ? [
+          `## Figures (as of ${figures.updatedAt.slice(0, 10)})`,
+          describeFigures(figures),
+          `${link("Live figures (JSON)", `${API_URL}/figures`)}: current totals and the numbers for each jam.`,
+        ]
+      : []),
   ];
 
   const pages = [
     "## Pages",
     [
-      `- ${link("Home", url("/"))}: what Micro Jam is, AI policy, FAQ`,
+      `- ${link("Home", url("/"))}: what Micro Jam is, total registrations and submissions, AI policy, FAQ`,
       `- ${link("Jams", url("/jams"))}: every Micro Jam so far, with links to itch.io`,
       `- ${link("Hall of Fame", url("/hof"))}: past winners by jam and category`,
       `- ${link("Voting", url("/voting"))}: vote for the next jam's prerequisite`,
@@ -56,13 +61,21 @@ export function buildLlms({ posts, jams, winners, results, figures, today }) {
 
   const more = [
     "## Optional",
-    `- ${link("llms-full.txt", url("/llms-full.txt"))}: the FAQ, every jam and every recorded winner in one file`,
+    `- ${link("llms-full.txt", url("/llms-full.txt"))}: the FAQ, every jam with its registrations and submissions, and every recorded winner in one file`,
   ];
 
   const faq = [
     "## FAQ",
     // The AI answer is left to the policy above, which has the full rule.
     ...FAQS.filter((f) => !/\bAI\b/.test(f.q)).map((f) => `### ${f.q}\n\n${f.a}`),
+  ];
+
+  const jamFigures = figures && [
+    "## Registrations and games per jam",
+    [...figures.jams]
+      .reverse()
+      .map((jam) => `- ${link(jam.title, `https://itch.io/jam/${jam.slug}`)} (${jam.startsAt > figures.updatedAt ? "starts" : "started"} ${jam.startsAt.slice(0, 10)}): ${jam.joined} registrations, ${jam.entries} games`)
+      .join("\n"),
   ];
 
   const allJams = jams.length > 0 && [
@@ -83,6 +96,6 @@ export function buildLlms({ posts, jams, winners, results, figures, today }) {
   const join = (...sections) => `${sections.filter(Boolean).flat().join("\n\n")}\n`;
   return {
     "llms.txt": join(about, pages, resultPages, more),
-    "llms-full.txt": join(about, pages, faq, resultPages, allJams, allWinners),
+    "llms-full.txt": join(about, pages, faq, resultPages, jamFigures, allJams, allWinners),
   };
 }

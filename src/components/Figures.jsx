@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
+import { API_URL } from "../config";
+import { SITE_URL, describeFigures } from "../data/siteInfo";
 import apiClient from "../services/apiClient";
 import { getPrerendered } from "../services/prerenderData";
+import JsonLd from "./JsonLd";
 
 const COUNT_UP_MS = 1200;
 const GRID_STEP = 500;
@@ -55,6 +58,25 @@ function useRevealProgress(ready) {
 
     return [ref, progress];
 }
+
+// Google's Dataset markup: https://developers.google.com/search/docs/appearance/structured-data/dataset
+const toDataset = (figures) => ({
+    "@type": "Dataset",
+    "@id": `${SITE_URL}/#figures`,
+    name: "Micro Jam figures: registrations and games submitted per game jam",
+    description: describeFigures(figures),
+    url: `${SITE_URL}/`,
+    creator: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Micro Jam", url: `${SITE_URL}/` },
+    dateModified: figures.updatedAt,
+    temporalCoverage: `${figures.jams[0].startsAt.slice(0, 10)}/..`,
+    isAccessibleForFree: true,
+    variableMeasured: [
+        { "@type": "PropertyValue", name: "Total registrations", value: figures.totals.joined },
+        { "@type": "PropertyValue", name: "Games submitted", value: figures.totals.entries },
+        { "@type": "PropertyValue", name: "Jams run", value: figures.totals.jams },
+    ],
+    distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${API_URL}/figures` }],
+});
 
 function Stat({ value, label, progress }) {
     return (
@@ -167,9 +189,50 @@ function JamChart({ jams, series, shown, asOf }) {
     );
 }
 
-function JamTable({ jams }) {
+// Opens while the mouse is over it. A tap, click or key press keeps it open until the next one.
+function SeriesBreakdown({ series, active, onActivate }) {
+    const [hovered, setHovered] = useState(false);
+    const [pinned, setPinned] = useState(false);
+    const open = hovered || pinned;
+
     return (
-        <div className="mt-[1rem] border-l-4 border-primary max-h-96 overflow-auto">
+        <div
+            onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+            onPointerLeave={() => {
+                setHovered(false);
+                onActivate(null);
+            }}
+            className={`mt-[1.5rem] p-4 md:p-5 font-bold transition-all duration-300 ${open ? "border-l-[24px] border-primary" : "border-l-4 border-li"}`}
+        >
+            <button type="button" aria-expanded={open} onClick={() => setPinned((value) => !value)} className="block w-full text-left">
+                <span className="text-primary text-lg md:text-xl mr-3">figures by event</span>
+                <span className={`text-li text-xs md:text-sm before:content-['//_'] transition-opacity duration-300 ${open ? "opacity-0" : ""}`}>
+                    hover or tap
+                </span>
+            </button>
+            <div className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                <div className="overflow-hidden">
+                    {series.map((s) => (
+                        <div
+                            key={s.key}
+                            onPointerEnter={() => onActivate(s.key)}
+                            className={`pt-4 transition-opacity duration-300 ${active !== null && active !== s.key ? "opacity-30" : ""}`}
+                        >
+                            <p className="text-nm text-base md:text-lg">{s.name}</p>
+                            <p className="text-li text-sm md:text-base before:content-['//_']">
+                                {plural(s.jams, "jam")}, {plural(s.joined, "registration")}, {plural(s.entries, "game")}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function JamTable({ jams, hidden }) {
+    return (
+        <div hidden={hidden} className="mt-[1rem] border-l-4 border-primary max-h-96 overflow-auto">
             <table className="w-full text-xs md:text-sm font-bold">
                 <thead>
                     <tr>
@@ -232,10 +295,11 @@ function Figures() {
 
     return (
         <div ref={ref} className="mt-[3rem] md:mt-[5rem] px-4 md:px-0">
+            <JsonLd data={toDataset(figures)} />
             <h2 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[4rem]">📈 our figures</h2>
             <p className="text-li text-xs md:text-sm font-bold mt-2">
                 {isLive && <span className="inline-block w-2 h-2 mr-2 rounded-full bg-ac animate-pulse motion-reduce:animate-none" />}
-                {isLive ? "live" : "counted"} from itch.io{ageMinutes !== null && `, updated ${formatAge(ageMinutes)}`}. every Micro Jam plus the events we co-host.
+                {isLive ? "live" : "counted"} from itch.io{ageMinutes !== null && `, updated ${formatAge(ageMinutes)}`}. all editions! Micro Jam + other events we co-host
             </p>
 
             <div className="mt-[1.5rem] grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-6 md:gap-8">
@@ -247,20 +311,7 @@ function Figures() {
 
             <JamChart jams={jams} series={series} shown={progress > 0} asOf={figures.updatedAt} />
 
-            <section className="group mt-[1.5rem] text-base md:text-lg font-bold" onPointerLeave={() => setSeries(null)}>
-                {figures.series.map((s) => (
-                    <div
-                        key={s.key}
-                        onPointerEnter={() => setSeries(s.key)}
-                        className="flex flex-col justify-between border-l-4 border-li p-4 md:p-5 transition-all duration-300 group-hover:opacity-30 group-hover:border-bg group-hover:hover:opacity-100 group-hover:hover:border-l-[24px] group-hover:hover:border-primary"
-                    >
-                        <span className="text-primary text-lg md:text-xl">{s.name}</span>
-                        <span className="text-li font-bold before:content-['//_']">
-                            {plural(s.jams, "jam")}, {plural(s.joined, "registration")}, {plural(s.entries, "game")}
-                        </span>
-                    </div>
-                ))}
-            </section>
+            <SeriesBreakdown series={figures.series} active={series} onActivate={setSeries} />
 
             <button
                 type="button"
@@ -270,7 +321,8 @@ function Figures() {
             >
                 {showTable ? "- hide the full list" : "+ show every jam"}
             </button>
-            {showTable && <JamTable jams={jams} />}
+            {/* Always in the page, so search engines and bots can read every jam's numbers. */}
+            <JamTable jams={jams} hidden={!showTable} />
         </div>
     );
 }
