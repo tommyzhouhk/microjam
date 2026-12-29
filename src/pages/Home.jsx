@@ -5,7 +5,8 @@ import Figures from "../components/Figures";
 import Jam from "../components/Jam";
 import JsonLd from "../components/JsonLd";
 import PageMeta from "../components/PageMeta";
-import { AI_POLICY, DISCORD_INVITE_URL, FAQS, SITE_DESCRIPTION, SITE_URL } from "../data/siteInfo";
+import { getPrerendered } from "../services/prerenderData";
+import { AI_POLICY, DISCORD_INVITE_URL, FAQS, SITE_DESCRIPTION, SITE_URL, describeSite } from "../data/siteInfo";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
@@ -87,7 +88,7 @@ function Home() {
     <>
         <PageMeta
             title="48-hour Biweekly Game Jam with Prizes | Micro Jam"
-            description={SITE_DESCRIPTION}
+            description={describeSite(getPrerendered("/figures"))}
             path="/"
         />
         <JsonLd data={STRUCTURED_DATA} />
