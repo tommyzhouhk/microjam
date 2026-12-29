@@ -1,4 +1,13 @@
+import JsonLd from "../components/JsonLd";
 import PageMeta from "../components/PageMeta";
+import { HOST, SITE_URL } from "../data/siteInfo";
+
+const STRUCTURED_DATA = {
+  "@type": "AboutPage",
+  name: "The team behind Micro Jam",
+  url: `${SITE_URL}/team`,
+  about: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Micro Jam", url: `${SITE_URL}/`, founder: HOST },
+};
 
 const TEAM = [
   {
@@ -6,15 +15,16 @@ const TEAM = [
     role: "founder / organizer",
     pfp: "/tommy.jpg",
     bio: [
+      "from hong kong",
       "started Micro Jam in December 2023",
       "runs ops and sponsorships",
       "builds the website",
     ],
-    url: "https://itch.io/profile/t33dev",
+    url: HOST.url,
   },
   {
     name: "SeeOne",
-    role: "co-host",
+    role: "manager",
     pfp: "/seeone.webp",
     bio: [
       "makes cover art for the jams",
@@ -164,10 +174,11 @@ function Team() {
   return (
     <main className="px-4 md:px-0">
       <PageMeta
-        title="Team | Micro Jam"
-        description="Meet the team behind Micro Jam, the 48-hour biweekly game jam."
+        title="Tommy Zhou, Hong Kong (Host) and Team | Micro Jam"
+        description="Micro Jam is hosted by Tommy Zhou, from Hong Kong. Meet the team behind the 48-hour biweekly game jam."
         path="/team"
       />
+      <JsonLd data={STRUCTURED_DATA} />
 
       <h1 className="text-white text-xl md:text-2xl font-bold mt-[3rem] md:mt-[6rem]">
         🧑‍💻 the team behind micro jam

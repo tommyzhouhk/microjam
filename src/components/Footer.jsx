@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 
 import { useNavigate } from "react-router-dom";
+import { HOST } from "../data/siteInfo";
 
 function Footer() {
 
@@ -20,7 +21,8 @@ function Footer() {
         <p className="leading-6 text-sm md:text-base font-bold text-nm">
           made by <a href="https://github.com/t33devv " target="_blank"  className="text-ac underline hover:no-underline hover:bg-ac hover:text-bg">tobias zhou</a><br />
           made for <button onClick={scrollToTop} className="text-ac underline hover:no-underline hover:bg-ac hover:text-bg cursor-pointer">micro jam</button><br />
-          v2.0.0<br />
+          HOST: <a href={HOST.url} target="_blank" className="text-ac underline hover:no-underline hover:bg-ac hover:text-bg">{HOST.name}</a>, from Hong Kong<br />
+          v2.1.0<br />
           © 2026<br />
           
           <br /><br />

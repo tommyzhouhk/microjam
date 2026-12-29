@@ -19,6 +19,17 @@ export const describeFigures = ({ totals, series }) =>
 
 export const DISCORD_INVITE_URL = "https://discord.com/invite/micro-jam-1190868995226730616";
 
+// schema.org Person, so search engines connect the name, Hong Kong and Micro Jam.
+export const HOST = {
+  "@type": "Person",
+  "@id": `${SITE_URL}/#host`,
+  name: "Tommy Zhou",
+  url: "https://tommyzhou.hk",
+  jobTitle: "Founder and host of Micro Jam",
+  homeLocation: { "@type": "Place", name: "Hong Kong" },
+  sameAs: ["https://itch.io/profile/t33dev"],
+};
+
 export const AI_POLICY = {
   rule: "From Micro Jam 69 and onwards, games with AI generated assets (art, music, sounds, 3d models, etc) will be disqualified.",
   note: "AI is a tool, not a replacement! Feel free to use AI to help write code or debug, but AI art and sounds are not tolerated at all.",

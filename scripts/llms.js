@@ -1,7 +1,7 @@
 // Builds llms.txt (short index) and llms-full.txt (everything on one page) for AI assistants
 // and agents. See https://llmstxt.org for the format.
 import { API_URL } from "../src/config.js";
-import { AI_POLICY, DISCORD_INVITE_URL, FAQS, SITE_DESCRIPTION, SITE_URL, describeFigures } from "../src/data/siteInfo.js";
+import { AI_POLICY, DISCORD_INVITE_URL, FAQS, HOST, SITE_DESCRIPTION, SITE_URL, describeFigures } from "../src/data/siteInfo.js";
 
 const text = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
 const link = (label, url) => `[${text(label).replace(/[[\]]/g, "\\$&")}](${url})`;
@@ -21,7 +21,7 @@ export function buildLlms({ posts, jams, winners, results, figures, today }) {
       `- Where: games are submitted on itch.io. Official voting is on ${url("/")}, not on itch.io.`,
       "- Theme and prerequisite: following them is optional, but both are rating criteria.",
       `- AI policy: ${AI_POLICY.rule} ${AI_POLICY.note}`,
-      "- Organizer: Tommy Zhou (founder), with a volunteer team.",
+      `- Host: ${link(HOST.name, HOST.url)} (founder), from ${HOST.homeLocation.name}, with a volunteer team.`,
       `- Community: ${link("Discord server", DISCORD_INVITE_URL)}`,
       current && `- Current or next jam (as of ${today}): ${link(current.title, current.itchUrl)}`,
     ].filter(Boolean).join("\n"),

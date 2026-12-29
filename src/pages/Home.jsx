@@ -6,7 +6,7 @@ import Jam from "../components/Jam";
 import JsonLd from "../components/JsonLd";
 import PageMeta from "../components/PageMeta";
 import { getPrerendered } from "../services/prerenderData";
-import { AI_POLICY, DISCORD_INVITE_URL, FAQS, SITE_DESCRIPTION, SITE_URL, describeSite } from "../data/siteInfo";
+import { AI_POLICY, DISCORD_INVITE_URL, FAQS, HOST, SITE_DESCRIPTION, SITE_URL, describeSite } from "../data/siteInfo";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
@@ -31,7 +31,7 @@ const STRUCTURED_DATA = {
             logo: `${SITE_URL}/microjam.svg`,
             description: SITE_DESCRIPTION,
             foundingDate: "2023-12",
-            founder: { "@type": "Person", name: "Tommy Zhou", url: "https://itch.io/profile/t33dev" },
+            founder: HOST,
             sameAs: [DISCORD_INVITE_URL],
         },
     ],
