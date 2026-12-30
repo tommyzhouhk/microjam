@@ -21,7 +21,7 @@ const A = ({ href, children, sponsored }) => (
     href={href}
     target="_blank"
     rel={sponsored ? "sponsored noopener noreferrer" : "noopener noreferrer"}
-    className="text-primary underline hover:text-ac"
+    className="text-primary underline hover:text-ac break-words"
   >
     {children}
   </a>
@@ -70,6 +70,88 @@ function Table({ headers, rows, footerRow }) {
 }
 
 const posts = [
+  {
+    slug: "best-ai-tools-for-game-jam",
+    title: "Best AI tools for a game jam, by engine (2026)",
+    author: "Tommy Zhou",
+    date: "2026-12-25",
+    description:
+      "The best AI tools to use in a game jam, one pick per engine: Ziva for Godot, Unity's official plugin, gm-cli for GameMaker and GitHub Copilot for the rest. Free options, setup and jam AI rules.",
+    excerpt:
+      "The best AI tools to use in a game jam are Ziva if you're in Godot, Unity's official agent plugin in Unity, gm-cli in GameMaker, and GitHub Copilot for almost anything else.",
+    content: (
+      <>
+        <P>The best AI tools to use in a game jam are Ziva if you're in Godot, Unity's official agent plugin in Unity, gm-cli in GameMaker, and GitHub Copilot for almost anything else. They're all for coding help, because Micro Jam bans AI art and audio.</P>
+        <Table
+          headers={["Engine", "Pick", "Why", "Free option"]}
+          rows={[
+            ["Godot", "Ziva", "Works inside the editor, edits scenes and scripts, runs the game", "Free plan with daily messages, no credit card"],
+            ["Unity", "Unity's official plugin", "Lets Claude Code, Codex or Copilot CLI control your open editor", "Plugin is free, the agent is separate"],
+            ["GameMaker", "gm-cli", "GameMaker's own tool, lets an agent edit, compile and run your project", "gm-cli is free, the agent is separate"],
+            ["Any engine where you write code", "GitHub Copilot", "Autocomplete, chat and an agent in your code editor", "Free plan: 2,000 completions a month, limited chat and agent use"],
+          ]}
+        />
+        <P>The picks come from each tool's own site and docs, read on 25 December 2026. Each one had to work on your real project and have a free way in.</P>
+        <P>
+          Engines are in order of how many entries use them. Of the 413 in Micro Jam 060 to 070 that named one, 239 used Godot (58%), 94 Unity and 45 GameMaker (<A href="https://www.microjam.xyz/blog/do-game-jam-developers-use-ai">https://www.microjam.xyz/blog/do-game-jam-developers-use-ai</A>).
+        </P>
+
+        <H2>Godot: Ziva</H2>
+        <P>
+          Ziva (<A href="https://ziva.sh">https://ziva.sh</A>) runs inside the Godot editor, version 4.2 or later. It edits scenes and scripts, reads Godot's errors and runs your game. If you already pay for Claude or ChatGPT, you can sign in with that on the free plan.
+        </P>
+        <P>In those jams, 97 of the 239 Godot entries (41%) said they were made with Ziva.</P>
+        <P>Install it before the theme drops, because the first launch downloads 160 to 200 MB. Commit to Git before each big request, so you can go back at 3am when something breaks.</P>
+        <P>
+          <Strong>Or try:</Strong> Godot AI (<A href="https://github.com/hi-godot/godot-ai">https://github.com/hi-godot/godot-ai</A>), a free plugin that connects agents like Claude Code and Codex to the Godot editor. Pick it if you already use one of those. It needs Godot 4.7 or later and uv, a Python package manager.
+        </P>
+
+        <H2>Unity: Unity's official plugin</H2>
+        <P>
+          The plugin (<A href="https://github.com/Unity-Technologies/unity-agent-plugin">https://github.com/Unity-Technologies/unity-agent-plugin</A>) adds Unity skills to Claude Code, Codex, Grok, Antigravity or GitHub Copilot CLI. The agent then controls your open editor through Unity's free command line tool. You need Unity 6.0 or later.
+        </P>
+        <P>
+          The day before, try it on a blank project. Run <code className="text-white bg-black/40 px-1">unity pipeline install</code> in the project, open it in Unity, then check that <code className="text-white bg-black/40 px-1">unity status</code> finds the editor. You'll need to add that package again in your jam project.
+        </P>
+        <P><Strong>Or try:</Strong></P>
+        <UL>
+          <li>Unity's in-editor assistant (<A href="https://unity.com/features/ai">https://unity.com/features/ai</A>) if you'd rather have a chat panel than a terminal. On Unity Personal it's a 14-day trial that needs a credit card and becomes $10 a month unless you cancel.</li>
+          <li>MCP for Unity (<A href="https://github.com/CoplayDev/unity-mcp">https://github.com/CoplayDev/unity-mcp</A>) if you're on an older version. It's free and works from Unity 2021.3 LTS.</li>
+        </UL>
+
+        <H2>GameMaker: gm-cli</H2>
+        <P>
+          gm-cli (<A href="https://github.com/YoYoGames/gm-cli">https://github.com/YoYoGames/gm-cli</A>) is GameMaker's own command line tool. Start a project with <code className="text-white bg-black/40 px-1">gm-cli init</code>, say yes to the AI setup, and it writes config that Claude Code and Copilot CLI can both read.
+        </P>
+        <P>Install Node.js 24 or later first. Then let it make one edit in a test project and check that the project still opens in the GameMaker IDE, because gm-cli can save files in a newer format than your IDE reads.</P>
+        <P>
+          <Strong>Or try:</Strong> gms-mcp (<A href="https://github.com/Ampersand-Game-Studios/gms-mcp">https://github.com/Ampersand-Game-Studios/gms-mcp</A>), a free community project, if you want the agent to see logs and screenshots from the running game. It starts read-only, so turn on editing before the jam.
+        </P>
+
+        <H2>Any other engine: GitHub Copilot</H2>
+        <P>
+          GitHub Copilot (<A href="https://github.com/features/copilot">https://github.com/features/copilot</A>) works in VS Code, JetBrains and the terminal, so it suits Phaser, LÖVE, Ren'Py and other engines where the game is text files. Free chat and agent use is limited and resets on the 1st of the month, so save the agent for bugs you're stuck on.
+        </P>
+        <P><Strong>Or try:</Strong></P>
+        <UL>
+          <li>Claude Code (<A href="https://claude.com/product/claude-code">https://claude.com/product/claude-code</A>) if you already pay for Claude. It isn't in the free plan, and Pro is $20 a month.</li>
+          <li>GDevelop's built-in AI (<A href="https://wiki.gdevelop.io/gdevelop5/interface/ai/">https://wiki.gdevelop.io/gdevelop5/interface/ai/</A>) if you use GDevelop. It has a weekly allowance.</li>
+        </UL>
+
+        <H2>Is AI allowed in game jams?</H2>
+        <P>Every jam sets its own rule. In Micro Jam, AI is allowed for coding and debugging only.</P>
+        <P>
+          Our jam page (<A href="https://itch.io/jam/micro-jam-072">https://itch.io/jam/micro-jam-072</A>) bans using generative AI "to create, edit, or procedurally code any visual or audio asset". That includes UI and cover art, and those entries get disqualified and removed. Ziva and Unity's tools can generate assets, so leave those features alone, and don't ask a coding agent to draw your sprites in code.
+        </P>
+
+        <H2>FAQ</H2>
+        <h3 className="text-white text-base md:text-lg font-bold mt-[2rem]">What's the best free AI tool for a game jam?</h3>
+        <P>In Godot, Ziva's free plan. Anywhere else, GitHub Copilot's free plan, which also works with the Unity and GameMaker picks. Neither needs a credit card.</P>
+        <h3 className="text-white text-base md:text-lg font-bold mt-[2rem]">Do I have to say I used AI?</h3>
+        <P>itch.io asks you to, in the AI Disclosure section on your project's edit page. Code is one of the options.</P>
+      </>
+    ),
+  },
   {
     slug: "do-game-jam-developers-use-ai",
     title: "Do game jam developers use AI? Data from 596 Micro Jam entries (2026)",
